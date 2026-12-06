@@ -1,0 +1,21 @@
+{
+  "name": "web-trust-shield-prototype",
+  "version": "0.1.0",
+  "description": "Rule-based baseline prototype for Web Trust Shield: detecting dark patterns and suspicious URLs across browser and mobile.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node init && node server/index.js",
+    "test": "node --test test/detect.test.js"
+  },
+  "keywords": [
+    "dark-patterns",
+    "phishing-detection",
+    "chrome-extension",
+    "heuristics"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

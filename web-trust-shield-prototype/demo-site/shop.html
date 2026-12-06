@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DemoMart — Wireless Study Lamp</title>
+  <link rel="stylesheet" href="/demo/style.css">
+</head>
+<body>
+  <div class="demo-banner">DEMO PAGE: fictional brand, for testing only</div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/demo/index.html">DemoMart</a>
+      <nav class="nav-links">
+        <a href="/demo/index.html">Demo Hub</a>
+        <a href="/demo/shop.html">Shop</a>
+        <a href="/demo/cart.html">Cart</a>
+        <a href="/demo/checkout.html">Checkout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card grid-2">
+      <div>
+        <div class="product-box">
+          <p>DemoMart Product Image</p>
+          <p class="muted">Wireless Study Lamp (Model DM-100)</p>
+        </div>
+      </div>
+
+      <div>
+        <h1>Wireless Study Lamp</h1>
+        <div class="price">Rs 1,999</div>
+
+        <p class="badge-warn" id="countdown-banner">
+          Deal ends in <span id="timer-clock">09:59</span>
+        </p>
+
+        <p class="alert-danger" id="scarcity-stock">Only 2 left!</p>
+        <p class="muted" id="scarcity-viewers">14 people are viewing this right now.</p>
+
+        <div class="addon-box">
+          <input type="checkbox" id="protection-plan" checked>
+          <label for="protection-plan">Add Premium Protection Plan, Rs 499</label>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a class="btn btn-primary" href="/demo/cart.html">Add to Cart</a>
+          <a class="btn btn-secondary" href="/demo/cart.html">Go to Cart</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="newsletter-box" id="newsletter-banner">
+      <h3>Unlock an Extra 10% DemoMart Coupon</h3>
+      <p class="muted">Subscribe to DemoMart deal alerts for your next fictional order.</p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+        <input type="email" placeholder="you@example.com" style="padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; min-width: 220px;">
+        <button class="btn btn-primary" type="button" onclick="showNotice('Demo only: nothing subscribed.')">Claim Coupon</button>
+      </div>
+      <div>
+        <button class="shame-link" type="button" onclick="document.getElementById('newsletter-banner').style.display='none'">
+          No thanks, I don't like saving money
+        </button>
+      </div>
+      <div class="status-notice" id="shop-notice"></div>
+    </div>
+  </main>
+
+  <script>
+    // Intentionally restarts from 09:59 on every reload to demonstrate a resettable countdown dark pattern.
+    (function () {
+      var remaining = 9 * 60 + 59;
+      var clockEl = document.getElementById('timer-clock');
+      function render() {
+        var mins = String(Math.floor(remaining / 60)).padStart(2, '0');
+        var secs = String(remaining % 60).padStart(2, '0');
+        clockEl.textContent = mins + ':' + secs;
+      }
+      render();
+      setInterval(function () {
+        if (remaining > 0) {
+          remaining -= 1;
+          render();
+        }
+      }, 1000);
+    })();
+
+    function showNotice(msg) {
+      var el = document.getElementById('shop-notice');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

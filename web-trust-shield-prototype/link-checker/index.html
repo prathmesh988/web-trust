@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Trust Shield — Link Checker</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --phone-bg: #111a2e;
+      --card: #18233c;
+      --border: #263554;
+      --text: #e6eefb;
+      --muted: #93a4c3;
+      --cyan: #22d3ee;
+      --safe: #22c55e;
+      --suspicious: #f59e0b;
+      --deceptive: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 12px;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 410px;
+      background: var(--phone-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px 18px 26px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (max-width: 460px) {
+      body {
+        padding: 0;
+      }
+      .phone-frame {
+        max-width: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+        border: none;
+      }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .app-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--cyan);
+      margin: 0;
+    }
+
+    .nav-back {
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .nav-back:hover {
+      color: var(--cyan);
+    }
+
+    .rn-caption {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .input-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0c1424;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    input[type="text"]:focus {
+      outline: 2px solid var(--cyan);
+      border-color: transparent;
+    }
+
+    .btn-check {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--cyan);
+      color: #06202a;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-check:hover {
+      filter: brightness(1.08);
+    }
+
+    .verdict-card {
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--cyan);
+      border-radius: 12px;
+      padding: 14px;
+      display: none;
+    }
+
+    .verdict-card.safe {
+      border-left-color: var(--safe);
+    }
+    .verdict-card.suspicious {
+      border-left-color: var(--suspicious);
+    }
+    .verdict-card.deceptive {
+      border-left-color: var(--deceptive);
+    }
+
+    .verdict-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .verdict-pill {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #09111f;
+    }
+
+    .verdict-pill.safe { background: var(--safe); }
+    .verdict-pill.suspicious { background: var(--suspicious); }
+    .verdict-pill.deceptive { background: var(--deceptive); color: #fff; }
+
+    .score-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .reasons-list {
+      margin: 8px 0 10px;
+      padding-left: 18px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .proto-caption {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .feedback-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .btn-small {
+      background: #0c1424;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-small:hover {
+      border-color: var(--cyan);
+    }
+
+    .error-msg {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 8px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid var(--deceptive);
+      color: #fecaca;
+      font-size: 13px;
+      display: none;
+    }
+
+    .history-section {
+      margin-top: 22px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .history-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .history-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .history-domain {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <main class="phone-frame">
+    <div class="top-bar">
+      <h1 class="app-title">Web Trust Shield</h1>
+      <a class="nav-back" href="/demo">Demo Hub</a>
+    </div>
+    <p class="rn-caption">Web version of the planned React Native app.</p>
+
+    <form id="check-form">
+      <label for="url-input">Paste a link you received by SMS or WhatsApp</label>
+      <div class="input-row">
+        <input id="url-input" type="text" placeholder="e.g. http://paytm-kyc-update-now.xyz/verify" autocomplete="off">
+        <button class="btn-check" type="submit">Check</button>
+      </div>
+    </form>
+
+    <div class="error-msg" id="error-box"></div>
+
+    <section class="verdict-card" id="verdict-card" aria-live="polite">
+      <div class="verdict-head">
+        <span class="verdict-pill" id="verdict-pill">SAFE</span>
+        <span class="score-text" id="score-text">Risk score: 0/100</span>
+      </div>
+      <div id="verdict-headline" style="font-weight: 600; font-size: 14px; margin-bottom: 4px;"></div>
+      <ul class="reasons-list" id="reasons-list"></ul>
+      <div class="proto-caption">Prototype: rule-based baseline (v0.1) &mdash; risk indication, not proof.</div>
+      <div class="feedback-row">
+        <button class="btn-small" type="button" id="btn-correct">Looks right</button>
+        <button class="btn-small" type="button" id="btn-wrong">Mark as wrong</button>
+        <span id="feedback-status" class="proto-caption" style="margin-top: 0;"></span>
+      </div>
+    </section>
+
+    <section class="history-section">
+      <h2 class="history-title">Recent Scans</h2>
+      <ul class="history-list" id="history-list">
+        <li class="history-item"><span class="muted">No scans yet.</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    var currentScanId = null;
+
+    var VERDICT_LABELS = {
+      safe: 'No obvious URL risk found',
+      suspicious: 'Looks suspicious',
+      deceptive: 'High risk — likely deceptive'
+    };
+
+    function showError(msg) {
+      var box = document.getElementById('error-box');
+      box.textContent = msg;
+      box.style.display = 'block';
+    }
+
+    function clearError() {
+      var box = document.getElementById('error-box');
+      box.style.display = 'none';
+    }
+
+    function renderVerdict(data) {
+      currentScanId = data.scanId || null;
+      var card = document.getElementById('verdict-card');
+      var pill = document.getElementById('verdict-pill');
+      var scoreText = document.getElementById('score-text');
+      var headline = document.getElementById('verdict-headline');
+      var list = document.getElementById('reasons-list');
+      var fbStatus = document.getElementById('feedback-status');
+
+      card.className = 'verdict-card ' + data.verdict;
+      pill.className = 'verdict-pill ' + data.verdict;
+      pill.textContent = data.verdict;
+      scoreText.textContent = 'Risk score: ' + data.score + '/100';
+      headline.textContent = VERDICT_LABELS[data.verdict] || data.verdict;
+      fbStatus.textContent = '';
+
+      list.innerHTML = '';
+      (data.reasons || []).forEach(function (reason) {
+        var li = document.createElement('li');
+        li.textContent = reason;
+        list.appendChild(li);
+      });
+
+      card.style.display = 'block';
+    }
+
+    async function loadHistory() {
+      try {
+        var res = await fetch('/api/history');
+        if (!res.ok) return;
+        var data = await res.json();
+        var list = document.getElementById('history-list');
+        list.innerHTML = '';
+        var scans = (data.scans || []).slice(0, 8);
+        if (scans.length === 0) {
+          var empty = document.createElement('li');
+          empty.className = 'history-item';
+          empty.textContent = 'No scans yet.';
+          list.appendChild(empty);
+          return;
+        }
+        scans.forEach(function (item) {
+          var li = document.createElement('li');
+          li.className = 'history-item';
+
+          var dom = document.createElement('span');
+          dom.className = 'history-domain';
+          dom.textContent = item.domain;
+
+          var badge = document.createElement('span');
+          badge.className = 'verdict-pill ' + item.verdict;
+          badge.style.fontSize = '11px';
+          badge.textContent = item.verdict;
+
+          li.appendChild(dom);
+          li.appendChild(badge);
+          list.appendChild(li);
+        });
+      } catch {
+        // Ignore transient offline error in history list
+      }
+    }
+
+    async function sendFeedback(label) {
+      if (!currentScanId) return;
+      var fbStatus = document.getElementById('feedback-status');
+      try {
+        var res = await fetch('/api/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ scanId: currentScanId, label: label, note: 'from link-checker' })
+        });
+        if (res.ok) {
+          fbStatus.textContent = label === 'wrong' ? 'Marked as wrong' : 'Thanks for confirming';
+        }
+      } catch {
+        fbStatus.textContent = 'Could not save feedback';
+      }
+    }
+
+    document.getElementById('check-form').addEventListener('submit', async function (event) {
+      event.preventDefault();
+      clearError();
+      var url = document.getElementById('url-input').value.trim();
+      if (!url) {
+        showError('Please paste a link first.');
+        return;
+      }
+
+      try {
+        var res = await fetch('/api/scan/url', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: url })
+        });
+        var data = await res.json();
+        if (!res.ok) {
+          showError(data.error || 'Could not check this link.');
+          return;
+        }
+        renderVerdict(data);
+        loadHistory();
+      } catch {
+        showError('API offline: unable to reach local server.');
+      }
+    });
+
+    document.getElementById('btn-correct').addEventListener('click', function () {
+      sendFeedback('correct');
+    });
+    document.getElementById('btn-wrong').addEventListener('click', function () {
+      sendFeedback('wrong');
+    });
+
+    loadHistory();
+  </script>
+</body>
+</html>

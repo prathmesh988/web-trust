@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Trust Shield — Demo Hub</title>
+  <link rel="stylesheet" href="/demo/style.css">
+</head>
+<body>
+  <div class="demo-banner">DEMO PAGE: fictional brand, for testing only</div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/demo/index.html">Web Trust Shield Demo Hub</a>
+      <nav class="nav-links">
+        <a href="/demo/shop.html">DemoMart Shop</a>
+        <a href="/demo/cart.html">DemoMart Cart</a>
+        <a href="/demo/checkout.html">DemoMart Checkout</a>
+        <a href="/demo/bank.html">ExampleBank Login</a>
+        <a href="/app">Mobile Link Checker</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h1>Interactive Demo Pages</h1>
+      <p class="muted">
+        All pages below are offline test fixtures using fictional brands (<strong>DemoMart</strong> and <strong>ExampleBank</strong>) to demonstrate Web Trust Shield's rule-based baseline (v0.1).
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. DemoMart Product Page</h3>
+          <p class="muted">Contains a resettable countdown timer, fake scarcity, pre-selected add-on, and confirm-shaming text.</p>
+          <a class="btn btn-primary" href="/demo/shop.html">Open shop.html</a>
+        </div>
+        <div class="card">
+          <h3>2. DemoMart Cart &rarr; Checkout</h3>
+          <p class="muted">Shows Rs 1,999 in the cart, then rises to Rs 2,447 at checkout with hidden fees.</p>
+          <a class="btn btn-primary" href="/demo/cart.html">Open cart.html</a>
+        </div>
+        <div class="card">
+          <h3>3. ExampleBank Lookalike Login</h3>
+          <p class="muted">Fictional phishing-style login with urgent KYC text and cross-host form action. Blocks submission.</p>
+          <a class="btn btn-bank" href="/demo/bank.html">Open bank.html</a>
+        </div>
+        <div class="card">
+          <h3>4. Mobile-Style Link Checker</h3>
+          <p class="muted">Web version of the planned React Native app for checking links received via SMS or WhatsApp.</p>
+          <a class="btn btn-secondary" href="/app">Open /app</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Sample URLs for Link Checker (<a href="/app">/app</a>)</h2>
+      <p class="muted">Copy and paste these fictional test URLs into the Link Checker:</p>
+      <ul class="url-list">
+        <li>
+          <div>
+            <strong>Suspicious / Deceptive:</strong>
+            <code>http://paytm-kyc-update-now.xyz/verify?otp=1</code>
+          </div>
+          <button class="btn btn-secondary" type="button" onclick="copyUrl(this, 'http://paytm-kyc-update-now.xyz/verify?otp=1')">Copy</button>
+        </li>
+        <li>
+          <div>
+            <strong>Suspicious / Deceptive:</strong>
+            <code>http://192.168.1.45/sbi-login/secure/update</code>
+          </div>
+          <button class="btn btn-secondary" type="button" onclick="copyUrl(this, 'http://192.168.1.45/sbi-login/secure/update')">Copy</button>
+        </li>
+        <li>
+          <div>
+            <strong>Suspicious / Deceptive:</strong>
+            <code>https://hdfc-reward-claim.tk/wallet@login</code>
+          </div>
+          <button class="btn btn-secondary" type="button" onclick="copyUrl(this, 'https://hdfc-reward-claim.tk/wallet@login')">Copy</button>
+        </li>
+        <li>
+          <div>
+            <strong>Normal-looking:</strong>
+            <code>https://www.example.org/courses/cs-project</code>
+          </div>
+          <button class="btn btn-secondary" type="button" onclick="copyUrl(this, 'https://www.example.org/courses/cs-project')">Copy</button>
+        </li>
+        <li>
+          <div>
+            <strong>Normal-looking:</strong>
+            <code>https://docs.python.org/3/library/index.html</code>
+          </div>
+          <button class="btn btn-secondary" type="button" onclick="copyUrl(this, 'https://docs.python.org/3/library/index.html')">Copy</button>
+        </li>
+      </ul>
+    </div>
+  </main>
+
+  <script>
+    function copyUrl(btn, text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = 'Copied';
+          setTimeout(function () { btn.textContent = 'Copy'; }, 1200);
+        });
+      }
+    }
+  </script>
+</body>
+</html>

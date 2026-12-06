@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Web Trust Shield</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>Web Trust Shield</h1>
+      <p class="subtitle">Rule-based baseline (v0.1)</p>
+    </div>
+    <span class="verdict-chip safe" id="verdict-chip">SAFE</span>
+  </header>
+
+  <div class="offline-notice" id="offline-notice" hidden>
+    API offline: showing local rules only
+  </div>
+
+  <section class="panel">
+    <div class="meta-row">
+      <span id="domain-label">Current tab</span>
+      <span id="score-label">Risk score: --/100</span>
+    </div>
+    <ul class="reasons-list" id="reasons-list">
+      <li>Waiting for page scan...</li>
+    </ul>
+    <p class="disclaimer">Risk indication with reasons — not proof of wrongdoing.</p>
+
+    <div class="actions-row">
+      <button class="btn-primary" id="btn-rescan" type="button">Scan this URL again</button>
+    </div>
+
+    <div class="feedback-row">
+      <button class="btn-ghost" id="btn-wrong" type="button">Mark as wrong</button>
+      <button class="btn-ghost" id="btn-correct" type="button">Looks right</button>
+      <span class="feedback-msg" id="feedback-msg"></span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Last 5 Scans</h2>
+    <ul class="history-list" id="history-list">
+      <li class="muted">No scans recorded yet.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Prototype Status</h2>
+    <div class="status-group">
+      <h3>Implemented</h3>
+      <ul id="implemented-list"></ul>
+    </div>
+    <div class="status-group">
+      <h3>Planned</h3>
+      <ul id="planned-list"></ul>
+    </div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

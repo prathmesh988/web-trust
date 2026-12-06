@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExampleBank — NetBanking Verification (Demo)</title>
+  <link rel="stylesheet" href="/demo/style.css">
+</head>
+<body>
+  <div class="demo-banner">DEMO PAGE: fictional brand, for testing only</div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand bank" href="/demo/index.html">ExampleBank</a>
+      <nav class="nav-links">
+        <a href="/demo/index.html">Demo Hub</a>
+        <a href="/demo/shop.html">DemoMart</a>
+        <a href="/app">Link Checker</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="max-width: 520px;">
+    <div class="card">
+      <h1>ExampleBank Secure Sign-In</h1>
+
+      <div class="alert-danger" id="urgent-kyc-banner">
+        URGENT: Verify KYC within 24 hours or your account will be blocked.
+      </div>
+
+      <form id="fake-bank-form" action="https://collect.example.invalid/login" method="POST">
+        <div class="form-group">
+          <label for="eb-user">Customer ID / Username</label>
+          <input id="eb-user" name="username" type="text" placeholder="Enter fictional ID" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="eb-pass">Password</label>
+          <input id="eb-pass" name="password" type="password" placeholder="Enter fictional password" autocomplete="off">
+        </div>
+        <button class="btn btn-bank" type="submit" style="width: 100%;">Verify &amp; Sign In</button>
+      </form>
+
+      <div class="status-notice" id="bank-notice">
+        Demo only, nothing was sent
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('fake-bank-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var notice = document.getElementById('bank-notice');
+      notice.textContent = 'Demo only, nothing was sent';
+      notice.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
